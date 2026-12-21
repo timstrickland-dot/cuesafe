@@ -110,6 +110,21 @@ The planned next step is a native Mac app built in small stages, read-only featu
 - **New-track intake:** takes a Beatport download through a duplicate check, Apple Music, Mixed In Key and rekordbox with cues intact.
 - **Safety:** a backup before every change, undo, and checks afterward.
 
+## How this was built
+
+I built this with AI tools, with clear roles. I set the goals and the safety rules (work only through rekordbox's XML, fail closed when in doubt, quarantine instead of delete) and made every decision. Claude Code wrote and edited the code. A separate Claude planning assistant drafted the step-by-step plan and the prompts for each step. ChatGPT (Codex CLI) did independent review rounds.
+
+Work went one step at a time, and I reviewed each result before the next step started. The code was copied from the scripts I used on my own library and scrubbed of personal data. Scripts that wrote to the rekordbox database were left out.
+
+The reviews found real problems, each fixed with tests:
+
+- With `--overwrite`, a report or playlist path could point at the input rekordbox XML and replace it. Outputs now can never land on an input file.
+- Blocking permanent delete in auto-safe mode only worked in the command line. The block now lives inside the helper too.
+- Restoring files from quarantine did not check the rekordbox XML, so it could move a file rekordbox still used. It now requires the XML and skips those files.
+- Interactive prompts defaulted to Yes. They now default to No.
+
+The test suite grew to 62 tests. The tests for the last fix were confirmed to fail with the guard switched off, so they test the guard itself.
+
 ## License
 
 GPL-3.0-or-later. Copyright (C) 2026 Tim Strickland. See [LICENSE](LICENSE) for the full text. You can use, change and share this code, but if you distribute it or anything built from it, you must do so under the same license and make the source available.
