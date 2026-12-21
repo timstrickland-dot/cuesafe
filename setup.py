@@ -11,6 +11,10 @@ setup(
     description="Find duplicate audio files by SHA-256 and Chromaprint fingerprints.",
     long_description=README,
     long_description_content_type="text/markdown",
+    license="GPL-3.0-or-later",
+    classifiers=[
+        "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
+    ],
     python_requires=">=3.9",
     packages=find_packages(include=["music_dedupe*"]),
     install_requires=[

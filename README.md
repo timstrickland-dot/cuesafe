@@ -112,7 +112,9 @@ The planned next step is a native Mac app built in small stages, read-only featu
 
 ## License
 
-MIT. See [LICENSE](LICENSE). That covers the code in this repo only. It uses these separately licensed tools and libraries, which you install yourself:
+GPL-3.0-or-later. Copyright (C) 2026 Tim Strickland. See [LICENSE](LICENSE) for the full text. You can use, change and share this code, but if you distribute it or anything built from it, you must do so under the same license and make the source available.
+
+That covers the code in this repo. It uses these separately licensed tools and libraries, which you install yourself:
 
 - **Mutagen** (reads audio tags): GPL-2.0 or later
 - **Chromaprint / fpcalc** (acoustic fingerprints): LGPL-2.1
@@ -120,7 +122,7 @@ MIT. See [LICENSE](LICENSE). That covers the code in this repo only. It uses the
 - **tqdm** (progress bars): MPL-2.0 and MIT
 - **pyacoustid**: MIT
 
-Anyone who bundles these into a distributed app must follow their licenses.
+All of these are compatible with GPL-3.0-or-later. Anyone who bundles them into a distributed app must also follow their licenses.
 
 ## Disclaimer
 
