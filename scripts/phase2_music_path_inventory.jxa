@@ -1,0 +1,39 @@
+// Read-only: dump file-track local paths from Music (Library playlist 1).
+// Run: osascript -l JavaScript phase2_music_path_inventory.jxa
+// Stdout: JSONL with path, name, artist, id (database id when available)
+(function () {
+  const app = Application('Music');
+  const lib = app.libraryPlaylists[0];
+  const tr = lib.tracks;
+  const n = tr.length;
+  const lines = [];
+  for (var i = 0; i < n; i++) {
+    var t = tr[i];
+    var loc = null;
+    try {
+      if (typeof t.location === 'function') {
+        var l = t.location();
+        if (l) { loc = String(l); }
+      }
+    } catch (e) {}
+    if (!loc) {
+      continue;
+    }
+    var name = '';
+    var artist = '';
+    var tid = '';
+    try { name = t.name() || ''; } catch (e) {}
+    try { artist = t.artist() || ''; } catch (e) {}
+    try { tid = t.id() !== undefined ? String(t.id()) : ''; } catch (e) {}
+    lines.push(
+      JSON.stringify({
+        index: i,
+        id: tid,
+        name: name,
+        artist: artist,
+        path: loc
+      })
+    );
+  }
+  return lines.join('\n');
+})();

@@ -1,0 +1,32 @@
+# CueSafe settings. Copy this file to config.ini (in the folder you run from)
+# or to ~/.config/cuesafe/config.ini, then replace the placeholder paths.
+# Lines left out or blank use the default shown in the comment.
+
+[paths]
+# Apple Music media folder (contains Music/). Default: ~/Music/iTunes/iTunes Media
+media_root = /path/to/your/iTunes Media
+
+# Apple Music managed audio folder. Default: <media_root>/Music
+music_library = /path/to/your/iTunes Media/Music
+
+# rekordbox XML export. Default: ~/Music/rekordbox/rekordbox.xml
+rekordbox_xml = /path/to/your/rekordbox.xml
+
+# A folder of audio kept outside the Apple Music library (needed by the audit scripts). No default.
+loose_tracks_dir = /path/to/your/loose/tracks
+
+# Where duplicates are moved instead of deleted. Default: ~/Music/Dedupe_Quarantine
+quarantine_dir = /path/to/your/Dedupe_Quarantine
+
+# Downloads folder. Default: ~/Downloads
+downloads_dir = /path/to/your/Downloads
+
+# Top music folder searched when recovering from quarantine. Default: ~/Music
+music_root = /path/to/your/Music
+
+# Where scripts write reports (CSV, JSON, summaries). Default: ./output
+output_dir = /path/to/your/cuesafe-output
+
+[scan]
+# Comma-separated folder prefixes to skip in the stabilization scan, e.g. app render folders.
+skip_prefixes = /path/to/skip/one/, /path/to/skip/two/

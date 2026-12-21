@@ -1,0 +1,5 @@
+# Python 3.9 or newer
+mutagen>=1.47.0     # reads audio tags
+pyacoustid>=1.2.2   # Chromaprint fingerprints (also needs the fpcalc tool: brew install chromaprint)
+tqdm>=4.66.0        # progress bars
+pytest>=7.0.0       # tests only

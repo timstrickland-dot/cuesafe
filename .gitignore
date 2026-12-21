@@ -1,0 +1,27 @@
+# Personal settings and generated reports
+config.ini
+output/
+.env
+
+# rekordbox and library data
+*.db
+*.xml
+*backup*/
+*_backup*
+*.backup*
+backups/
+
+# Audio
+*.aiff
+*.aif
+*.mp3
+*.wav
+*.m4a
+
+# Review pages (contain track lists)
+*.html
+
+# Python and macOS
+__pycache__/
+*.pyc
+.DS_Store
